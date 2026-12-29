@@ -70,11 +70,12 @@ export const HeroAccueil = () => (
     <div className="container mx-auto px-4 py-16 md:py-24 grid md:grid-cols-[1.15fr_0.85fr] gap-12 md:gap-16 items-center">
       <div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight" style={TITRE}>
-          QualioFlex, l'app qui prépare votre audit Qualiopi pendant que vous formez.
+          QualioFlex, l'app qui gère Qualiopi de&nbsp;A&nbsp;à&nbsp;Z.
+          <span className="block mt-2" style={{ color: SABLE }}>Vous, vous formez.</span>
         </h1>
         <p className="mt-6 text-xl text-white/80 max-w-xl leading-relaxed">
-          Pour les formateurs et organismes de formation : conventions, émargements, évaluations et attestations
-          sont envoyés, signés, relancés et classés automatiquement. Le jour de l'audit, vos preuves sont prêtes.
+          Pour les formateurs et organismes de formation : conventions, positionnements, émargements, évaluations,
+          attestations et BPF. Chaque procédure est envoyée, signée, relancée et classée automatiquement.
         </p>
         <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4">
           <CtaEssai />
