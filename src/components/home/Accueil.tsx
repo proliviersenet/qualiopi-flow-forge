@@ -69,11 +69,12 @@ export const HeroAccueil = () => (
   <section style={{ background: `linear-gradient(160deg, ${INDIGO} 0%, ${NUIT} 100%)` }} className="text-white">
     <div className="container mx-auto px-4 py-16 md:py-24 grid md:grid-cols-[1.15fr_0.85fr] gap-12 md:gap-16 items-center">
       <div>
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.02] tracking-tight" style={TITRE}>
-          Qualiopi,<br />enfin simple.
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight" style={TITRE}>
+          QualioFlex, l'app qui prépare votre audit Qualiopi pendant que vous formez.
         </h1>
-        <p className="mt-6 text-xl text-white/80 max-w-lg leading-relaxed">
-          Vos formations, vos documents et vos preuves d'audit, au même endroit.
+        <p className="mt-6 text-xl text-white/80 max-w-xl leading-relaxed">
+          Pour les formateurs et organismes de formation : conventions, émargements, évaluations et attestations
+          sont envoyés, signés, relancés et classés automatiquement. Le jour de l'audit, vos preuves sont prêtes.
         </p>
         <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-4">
           <CtaEssai />
@@ -256,13 +257,11 @@ export const TarifsAccueil = () => (
 // citation exacte et accord écrit de publication). Tant qu'un témoignage est
 // marqué aRemplacer, il s'affiche comme un emplacement et non comme un avis.
 type Temoignage = { citation: string; nom: string; structure: string; aRemplacer?: boolean };
-const TEMOIGNAGES: Temoignage[] = [
-  { citation: "Témoignage à fournir : ce que QualioFlex a changé dans la préparation de l'audit.", nom: "Prénom Nom", structure: "Organisme, ville", aRemplacer: true },
-  { citation: "Témoignage à fournir : le temps gagné sur les conventions et les relances.", nom: "Prénom Nom", structure: "Organisme, ville", aRemplacer: true },
-  { citation: "Témoignage à fournir : la prise en main et l'accompagnement.", nom: "Prénom Nom", structure: "Organisme, ville", aRemplacer: true },
-];
+// Vide tant qu'Olivier n'a pas fourni de vrais témoignages (avec accord écrit) :
+// la section ne s'affiche pas.
+const TEMOIGNAGES: Temoignage[] = [];
 
-export const TemoignagesAccueil = () => (
+export const TemoignagesAccueil = () => TEMOIGNAGES.length === 0 ? null : (
   <section className="py-20 bg-white">
     <div className="container mx-auto px-4">
       <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight max-w-2xl" style={{ ...TITRE, color: INDIGO }}>

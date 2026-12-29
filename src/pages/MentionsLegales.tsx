@@ -4,12 +4,8 @@ import { CONTACT_EMAIL, EXSENCO_URL } from "@/lib/offre";
 
 // Mentions légales (LCEN) — mise à jour du 14/11/2026 : email de contact,
 // TVA intracommunautaire, prestataire de paiement, juridiction.
-// À compléter par Olivier : capital social et numéro RCS (voir BAT).
-
-// BAT : informations à fournir par Olivier (surlignées tant qu'elles manquent)
-const ACompleter = ({ children }: { children: React.ReactNode }) => (
-  <mark className="rounded bg-amber-200 px-1 text-amber-950">{children}</mark>
-);
+// 29/12/2026 : informations d'immatriculation reprises des mentions légales d'exsenco.fr
+// (capital, APE) et du registre (RCS Tours 892 787 458).
 
 const Bloc = ({ titre, children }: { titre: string; children: React.ReactNode }) => (
   <section className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm space-y-2 text-sm">
@@ -21,17 +17,17 @@ const Bloc = ({ titre, children }: { titre: string; children: React.ReactNode })
 const MentionsLegales = () => (
   <PageLegale
     titre="Mentions légales"
-    miseAJour="14 novembre 2026"
+    miseAJour="29 décembre 2026"
     introduction={<p className="text-sm text-gray-500">Conformément à la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN).</p>}
   >
     <div className="space-y-4">
       <Bloc titre="Éditeur">
-        <p><strong>Raison sociale :</strong> SARL EXSENCO (société à responsabilité limitée) au capital de <ACompleter>à compléter</ACompleter> €</p>
-        <p><strong>RCS :</strong> Tours <ACompleter>numéro à confirmer</ACompleter></p>
+        <p><strong>Raison sociale :</strong> SARL EXSENCO (société à responsabilité limitée) au capital de 10 000 €</p>
+        <p><strong>RCS :</strong> Tours 892 787 458</p>
         <p><strong>Siège social :</strong> 80 rue du Nouveau Bois, 37550 Saint-Avertin, France</p>
         <p><strong>SIRET :</strong> 892 787 458 00017</p>
         <p><strong>TVA intracommunautaire :</strong> FR35 892787458</p>
-        <p><strong>Code NAF :</strong> <ACompleter>à compléter (code APE de l'avis de situation INSEE)</ACompleter></p>
+        <p><strong>Code APE :</strong> 7022Z (conseil pour les affaires et autres conseils de gestion)</p>
         <p><strong>Directeur de la publication :</strong> Olivier Senet</p>
         <p><strong>Email :</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> · <strong>Téléphone :</strong> <a href="tel:+33607467409">06 07 46 74 09</a></p>
         <p><strong>Site de l'éditeur :</strong> <a href={EXSENCO_URL} target="_blank" rel="noopener noreferrer">exsenco.fr</a></p>
