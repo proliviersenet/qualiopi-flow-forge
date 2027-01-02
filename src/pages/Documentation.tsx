@@ -50,7 +50,7 @@ const MODULES: Module[] = [
   {
     id: "audit", titre: "Qualiopi et audit",
     etapes: [
-      "Pré-audit : auto-diagnostic calculé sur vos vraies données, indicateur par indicateur (indicatif, non opposable).",
+      "Pré-audit : auto-diagnostic sur les 33 indicateurs du référentiel en vigueur depuis le 1er novembre 2026 (version 10), calculé sur vos vraies données, plus des contrôles sur les pièces produites par QualioFlex (indicatif, non opposable).",
       "Documents : sélection des sessions contrôlées et complétude documentaire par dossier, imprimable.",
       "Preuve d'audit par session : l'ensemble des pièces et horodatages de la session.",
       "Statut réglementaire : contrôle mensuel automatique du référentiel national qualité.",

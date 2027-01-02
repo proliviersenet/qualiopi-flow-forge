@@ -109,7 +109,28 @@ Relance des documents en attente à J+2, alerte à J+5, bandeau d'alerte sur la 
 par dossier, imprimable. **Preuve d'audit** par session (/session/:id/preuve-audit).
 
 **Pré-audit Qualiopi (/pre-audit, menu avatar)** : auto-diagnostic calculé sur les vraies données de
-l'organisme ; indicatif, non opposable, ne remplace pas un audit.
+l'organisme ; indicatif, non opposable, ne remplace pas un audit. Il passe en revue les 33 indicateurs du
+référentiel V10, numérotés comme dans le guide de lecture officiel, plus des "contrôles QualioFlex" sur les
+pièces produites par l'app (émargements, attestations, conventions et devis, évaluations à froid...), chacun
+rattaché à l'indicateur qu'il prouve. Ce que l'app ne peut pas vérifier est marqué "à vérifier manuellement".
+Les indicateurs réservés à certains publics (formations certifiantes : 3, 7, 16 ; alternance : 13, 28 ;
+CFA : 14, 15, 29, 33) le précisent et peuvent être ignorés par les autres organismes.
+
+**Référentiel Qualiopi en vigueur** : version 10, issue du décret n° 2026-728 du 1er août 2026 (JO du 4 août),
+applicable à tout audit réalisé depuis le 1er novembre 2026, sans période de transition. 7 critères inchangés,
+33 indicateurs (32 auparavant). Guide de lecture V10 publié le 30 octobre 2026. Principales nouveautés :
+- ind. 1 à 3 : aucune mention trompeuse ; indicateurs de résultats avec leur mode de calcul ;
+- ind. 12 (et 14, 15 pour les CFA) : prévention et traitement des violences, du harcèlement et des
+  discriminations, dispositifs de signalement ;
+- ind. 19 : suivi effectif des modules à distance ; référent pédagogique au-delà de 8 intervenants ;
+- ind. 20 : supervision renforcée si moins de 50 % des heures sont assurées par des permanents ;
+- ind. 27 : sous-traitance ou portage prévus par contrat écrit respectant le référentiel ;
+- ind. 32 : amélioration continue complétée par une analyse des risques sur la qualité ;
+- ind. 33 (nouveau, CFA) : évaluation des contenus et des enseignements par les apprentis, distincte de la
+  satisfaction.
+L'évaluation des acquis (QCM noté) de QualioFlex sert l'indicateur 11 (atteinte des objectifs), pas le 33.
+Pour le détail d'un indicateur, renvoyer vers la page /qualiopi et le guide de lecture officiel du ministère
+du Travail ; ne jamais affirmer qu'un organisme est conforme.
 
 **Statut réglementaire (/qualiopi-statut, menu avatar)** : résultat du contrôle mensuel automatique du
 référentiel national qualité.

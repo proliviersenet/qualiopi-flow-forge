@@ -10,7 +10,7 @@ https://travail-emploi.gouv.fr/referentiel-national-qualite-guide-de-lecture-qua
 
 ## Dernier relevé connu (baseline)
 
-- Date de relevé : 01/11/2026 (confirmation du relevé du 01/10/2026 — pas un
+- Date de relevé : 02/01/2027 (reconfirmation ; relevé initial 01/11/2026, confirmation du relevé du 01/10/2026 — pas un
   nouveau changement, voir « Confirmation du 01/11/2026 » ci-dessous).
 - Changement détecté initialement le 01/10/2026 (alerte de la veille
   automatique), **vérifié indépendamment par Claude** via recherche web
@@ -19,14 +19,15 @@ https://travail-emploi.gouv.fr/referentiel-national-qualite-guide-de-lecture-qua
   1er août 2026** (publié au Journal officiel le 4 août 2026),
   **applicable à compter du 1er novembre 2026**.
 - Structure : passage de **32 à 33 indicateurs** (ajout d'un nouvel
-  indicateur 33, réservé aux CFA, portant sur l'évaluation pédagogique des
-  acquis des stagiaires, distincte de l'enquête de satisfaction).
+  indicateur 33, réservé aux CFA : évaluation des contenus et des
+  enseignements par les apprenants, distincte du recueil de satisfaction —
+  corrigé le 02/01/2027, ce n'est PAS une évaluation des acquis).
 - Indicateurs recensés comme modifiés/renforcés par le décret : **1, 2, 3,
   7, 12, 13, 14, 15, 19, 20, 27, 32** (12 indicateurs réécrits, 1 créé — le
   33). Le reste des indicateurs (20 au total) reste inchangé.
   Parmi les changements les plus structurants pour QualioFlex :
-  - **Indicateur 33 (nouveau, CFA)** — évaluation pédagogique des acquis,
-    distincte de la satisfaction.
+  - **Indicateur 33 (nouveau, CFA)** — évaluation des contenus et des
+    enseignements par les apprenants, distincte de la satisfaction.
   - **Indicateur 19 (renforcé)** — vérification de l'achèvement RÉEL des
     modules à distance (pas seulement déclaratif), référent pédagogique
     au-delà d'un seuil à fixer par arrêté.
@@ -91,6 +92,29 @@ inédit.
   session's authorized repository set »). Le contenu a donc été remis à
   Olivier en fichier, à committer lui-même ou lors d'une session où ce
   dépôt est autorisé.
+
+### Mise à jour QualioFlex du 02/01/2027 (lot A)
+
+Alerte de la veille du 01-02/01/2027 : confirmation de la V10 (pas de
+nouveau changement). Corrections livrées :
+- Pré-audit (`lancer-preaudit`) : liste refaite sur les **33 indicateurs
+  officiels**, code `ind_N` = numéro officiel N, + contrôles documentaires
+  `ctrl_*` rattachés à l'indicateur qu'ils prouvent. Les lignes
+  `checklist_items` de l'ancienne numérotation sont supprimées à chaque
+  lancement. Les anciens pré-audits gardent leurs libellés d'origine.
+- Évaluation des acquis (QCM noté) : rattachée à l'**indicateur 11**
+  (atteinte des objectifs) et non plus au 33 (erreur d'octobre 2026).
+- Page publique `/qualiopi`, documentation, centre d'aide et base de
+  connaissances de Qualios mis à jour (V10, 33 indicateurs, nouveautés).
+- Pas de période de transition : la V10 s'applique à tout audit réalisé
+  depuis le 01/11/2026 (l'alerte évoquait à tort une transition au 31/12).
+
+Restent ouverts :
+- Lot B (contrôles pré-audit) : procédure anti-violences/harcèlement et
+  référent (12), mode de calcul des taux publiés (2), seuil de 8
+  intervenants (19), analyse des risques (32).
+- Lot C (fonctions) : contrat de sous-traitance écrit (27), modèle de
+  procédure de prévention des violences et du harcèlement (12).
 
 ## Historique des versions (pour mémoire, du plus récent au plus ancien)
 

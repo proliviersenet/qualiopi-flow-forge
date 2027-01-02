@@ -16,7 +16,7 @@ const LABELS: Record<EvalType, string> = {
   acquis: "Évaluation des acquis",
 };
 
-// "acquis" (indicateur 33, V10, 05/10/2026) : QCM noté, pas une notation de ressenti.
+// "acquis" (indicateur 11, V10, 05/10/2026) : QCM noté, pas une notation de ressenti.
 // Forme stockée dans evaluation_questions.questions pour ce type : voir
 // src/lib/documentTypes.ts (QcmQuestion) côté front, dupliquée ici (pas de bundling
 // commun entre Edge Functions Deno et le code React de ce projet).
@@ -114,7 +114,7 @@ serve(async (req) => {
         throw new Error("Merci de répondre au questionnaire avant d'envoyer.");
       }
 
-      // "acquis" (indicateur 33) : ce n'est pas du déclaratif — on note le QCM
+      // "acquis" (indicateur 11) : ce n'est pas du déclaratif — on note le QCM
       // côté serveur à partir des bonnes réponses stockées (jamais envoyées au
       // client avant soumission, cf. action "get" plus bas), puis on renvoie le
       // score et le corrigé pour que le stagiaire voie immédiatement ses résultats.

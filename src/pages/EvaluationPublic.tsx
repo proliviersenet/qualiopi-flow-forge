@@ -21,7 +21,7 @@ interface EvaluationData {
   formation_titre: string;
   organisme_raison_sociale: string;
   organisme_logo_url: string;
-  // "acquis" (indicateur 33) : questions = QuestionQcmPublique[] (QCM, jamais la bonne
+  // "acquis" (indicateur 11) : questions = QuestionQcmPublique[] (QCM, jamais la bonne
   // réponse avant soumission). Les 3 autres types : questions = string[] (affirmations
   // notées 0-4). Voir src/lib/documentTypes.ts pour la forme QcmQuestion complète
   // (côté formateur, avec reponse_correcte).
@@ -46,7 +46,7 @@ const EvaluationPublic = () => {
   const [submitted, setSubmitted] = useState(false);
   const [notes, setNotes] = useState<Record<string, number>>({});
   const [commentaire, setCommentaire] = useState("");
-  // "acquis" (indicateur 33) — réponses au QCM : index de question -> index d'option choisie.
+  // "acquis" (indicateur 11) — réponses au QCM : index de question -> index d'option choisie.
   const [reponsesQcm, setReponsesQcm] = useState<Record<number, number>>({});
   const [resultatAcquis, setResultatAcquis] = useState<{
     score: number;

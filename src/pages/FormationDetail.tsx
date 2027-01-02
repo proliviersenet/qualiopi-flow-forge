@@ -73,7 +73,7 @@ const FormationDetail = () => {
   const [generatingDevisGenerique, setGeneratingDevisGenerique] = useState(false);
   const [competencesSaved, setCompetencesSaved] = useState(false);
   // evalQuestions : chaud/formateur/froid = string[] (affirmations notées 0-4).
-  // acquis (indicateur 33) = QcmQuestion[] (QCM noté) — cf. src/lib/documentTypes.ts.
+  // acquis (indicateur 11) = QcmQuestion[] (QCM noté) — cf. src/lib/documentTypes.ts.
   const [evalQuestions, setEvalQuestions] = useState<Record<string, (string | QcmQuestion)[]>>({ chaud: [], formateur: [], froid: [], acquis: [] });
   const [evalGenerating, setEvalGenerating] = useState<Record<string, boolean>>({ chaud: false, formateur: false, froid: false, acquis: false });
   const [evalSaving, setEvalSaving] = useState<Record<string, boolean>>({ chaud: false, formateur: false, froid: false, acquis: false });
@@ -842,7 +842,7 @@ const FormationDetail = () => {
             <Card>
               <CardContent className="pt-5">
                 <h3 className="font-semibold text-gray-700 mb-1">📊 Évaluations</h3>
-                <p className="text-xs text-gray-400 mb-4">Questionnaires envoyés aux stagiaires : à chaud (fin de formation), du formateur, à froid (J+90), et évaluation des acquis (QCM noté, indicateur 33).</p>
+                <p className="text-xs text-gray-400 mb-4">Questionnaires envoyés aux stagiaires : à chaud (fin de formation), du formateur, à froid (J+90), et évaluation des acquis (QCM noté, indicateur 11).</p>
                 <div className="space-y-6">
                   {EVAL_TYPES.map((et, idx) => (
                     <div key={et.key} className={idx > 0 ? "border-t border-gray-100 pt-5" : ""}>

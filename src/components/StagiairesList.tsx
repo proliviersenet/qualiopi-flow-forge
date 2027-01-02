@@ -82,7 +82,7 @@ interface Stagiaire {
   reponses_evaluation_chaud?: { notes?: Record<string, number>; commentaire?: string | null } | null;
   reponses_evaluation_formateur?: { notes?: Record<string, number>; commentaire?: string | null } | null;
   reponses_evaluation_froid?: { notes?: Record<string, number>; commentaire?: string | null } | null;
-  // "acquis" (indicateur 33) : pas de notes/commentaire — reponses = choix du
+  // "acquis" (indicateur 11) : pas de notes/commentaire — reponses = choix du
   // stagiaire par index de question, score = % de bonnes réponses (0-100).
   reponses_evaluation_acquis?: { reponses?: Record<string, number> } | null;
   score_evaluation_acquis?: number | null;
@@ -414,7 +414,7 @@ const StagiairesList = ({
   const voirReponsesEvaluation = (s: Stagiaire, type: EvalType) => {
     const libelleType = EVAL_TYPES_LIST.find(et => et.key === type)?.label || "Évaluation";
 
-    // "acquis" (indicateur 33) : forme différente (QCM noté, pas de notes 0-4) —
+    // "acquis" (indicateur 11) : forme différente (QCM noté, pas de notes 0-4) —
     // on affiche le score obtenu plutôt qu'un tableau de notes.
     if (type === "acquis") {
       const reponses = s.reponses_evaluation_acquis;

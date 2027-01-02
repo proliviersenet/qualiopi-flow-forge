@@ -43,6 +43,9 @@
 //     référentiel national qualité (dont la version est passée de V.9 à V10
 //     le 01/11/2026) : ne pas annoncer de nombre précis d'"indicateurs" dans
 //     les textes destinés aux utilisateurs.
+//
+// Refonte du 02/01/2027 : alignement complet sur les 33 indicateurs officiels
+// de la V10 (voir la liste INDICATEURS ci-dessous).
 // ============================================================================
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
@@ -66,6 +69,7 @@ type Source =
   | "doc_formation_session" // convention + devis, les 2 au niveau session
   | "stagiaire_champ"
   | "stagiaire_reponses"
+  | "objectifs_evalues" // ind. 11 : QCM des acquis complété OU attestation remise
   | "veille"
   | "historique_preaudit"
   | "clients_check"
@@ -82,45 +86,71 @@ interface Indicateur {
 }
 
 // ----------------------------------------------------------------------------
-// Contrôles internes du pré-audit QualioFlex, inspirés du référentiel
-// national qualité. Numérotation interne conservée de la 1ère version (ne
-// correspond plus exactement, pour ind_19 et ind_27, aux vrais numéros
-// officiels — voir note du 01/11/2026 ci-dessus).
+// Refonte du 02/01/2027 — référentiel national qualité V10 (décret n° 2026-728
+// du 1er août 2026, guide de lecture V10 du 30/10/2026, applicable à tout audit
+// depuis le 01/11/2026).
+//
+// 1) Les 33 indicateurs OFFICIELS, code "ind_N" = numéro officiel N. Les
+//    libellés sont une reformulation courte de l'intitulé officiel (le texte
+//    intégral est dans le guide de lecture). Avant cette refonte, les codes
+//    ind_N ne correspondaient pas aux numéros officiels (ex. l'ancien "ind_12"
+//    était l'attestation) : ne plus jamais réintroduire ce décalage.
+//    Les indicateurs réservés à certains publics (formations certifiantes,
+//    alternance, CFA) le disent dans leur libellé et sont "à vérifier".
+// 2) Des CONTRÔLES DOCUMENTAIRES QualioFlex (code "ctrl_..."), qui vérifient
+//    les pièces que l'app produit, avec l'indicateur officiel qu'elles
+//    servent à prouver.
 // ----------------------------------------------------------------------------
 const INDICATEURS: Indicateur[] = [
-  { code: "ind_1", libelle: "Communication sur les prestations de formation", nc_majeure_only: false, source: "formation_champ", champ: "communication" },
-  { code: "ind_2", libelle: "Identification et analyse des besoins", nc_majeure_only: false, source: "stagiaire_champ", champ: "doc_questionnaire_avant" },
-  { code: "ind_3", libelle: "Adéquation des prestations aux besoins identifiés", nc_majeure_only: false, source: "formation_champ", champ: "objectifs" },
-  { code: "ind_4", libelle: "Objectifs opérationnels et évaluables", nc_majeure_only: true, source: "formation_champ", champ: "objectifs" },
-  { code: "ind_5", libelle: "Contenu des prestations adapté aux objectifs", nc_majeure_only: true, source: "formation_champ", champ: "programme" },
-  { code: "ind_6", libelle: "Modalités pédagogiques adaptées", nc_majeure_only: true, source: "formation_champ", champ: "modalites" },
-  { code: "ind_7", libelle: "Adaptation aux publics bénéficiaires", nc_majeure_only: false, source: "stagiaire_champ", champ: "doc_questionnaire_avant" },
-  { code: "ind_8", libelle: "Recueil des besoins spécifiques — situation de handicap", nc_majeure_only: false, source: "manuel" },
-  { code: "ind_9", libelle: "Convocation et convention de formation", nc_majeure_only: false, source: "doc_session", champ: "convention" },
-  { code: "ind_10", libelle: "Accueil et information des bénéficiaires", nc_majeure_only: true, source: "doc_session", champ: "livret" },
-  { code: "ind_11", libelle: "Évaluation des acquis en cours / fin de formation", nc_majeure_only: true, source: "stagiaire_champ", champ: "doc_evaluation_chaud" },
-  { code: "ind_12", libelle: "Remise d'une attestation de fin de formation", nc_majeure_only: false, source: "stagiaire_champ", champ: "doc_attestation" },
-  { code: "ind_13", libelle: "Évaluation de la satisfaction des bénéficiaires", nc_majeure_only: false, source: "stagiaire_reponses", champ: "reponses_evaluation_chaud" },
-  { code: "ind_14", libelle: "Mesure de l'impact de la formation à froid", nc_majeure_only: true, source: "stagiaire_champ", champ: "doc_evaluation_froid" },
-  { code: "ind_15", libelle: "Feuilles de présence / émargement", nc_majeure_only: true, source: "stagiaire_champ", champ: "doc_emargement" },
-  { code: "ind_16", libelle: "Accessibilité des prestations — situation de handicap", nc_majeure_only: true, source: "manuel" },
-  { code: "ind_17", libelle: "Qualification et compétences des formateurs", nc_majeure_only: false, source: "manuel" },
-  { code: "ind_18", libelle: "Sous-traitance — sélection et suivi", nc_majeure_only: false, source: "non_applicable" },
-  { code: "ctrl_veille_legale", libelle: "Veille légale et réglementaire (référentiel Qualiopi)", nc_majeure_only: false, source: "veille" },
-  { code: "ind_20", libelle: "Prise en compte des appréciations et réclamations", nc_majeure_only: true, source: "manuel" },
-  { code: "ind_21", libelle: "Amélioration continue des prestations", nc_majeure_only: true, source: "historique_preaudit" },
-  { code: "ind_22", libelle: "Formation continue des formateurs", nc_majeure_only: true, source: "manuel" },
-  { code: "ind_23", libelle: "Pratique professionnelle des formateurs", nc_majeure_only: false, source: "manuel" },
-  { code: "ind_24", libelle: "Veille sur les évolutions des métiers et compétences", nc_majeure_only: false, source: "manuel" },
-  { code: "ind_25", libelle: "Coordination avec les entreprises commanditaires", nc_majeure_only: false, source: "clients_check" },
-  { code: "ind_26", libelle: "Sécurisation des parcours — financement", nc_majeure_only: true, source: "manuel" },
-  { code: "ctrl_dossiers_admin", libelle: "Dossiers administratifs complets", nc_majeure_only: true, source: "doc_formation_session" },
-  { code: "ind_28", libelle: "Mesure des indicateurs de résultats", nc_majeure_only: false, source: "stagiaire_reponses", champ: "reponses_evaluation_chaud" },
-  { code: "ind_29", libelle: "Communication publique des résultats", nc_majeure_only: true, source: "manuel" },
-  { code: "ind_30", libelle: "Usage correct du logo Qualiopi", nc_majeure_only: false, source: "organisme_nda" },
-  { code: "ind_31", libelle: "Affichage du certificat Qualiopi", nc_majeure_only: true, source: "organisme_nda" },
-  { code: "ind_32", libelle: "Mise à jour au regard des évolutions du référentiel", nc_majeure_only: true, source: "veille" },
-  { code: "ctrl_eval_contenus_apprentis", libelle: "Évaluation des contenus de formation par les apprentis (indicateur 33 du référentiel V10, CFA) — aucune fonctionnalité dédiée dans QualioFlex à ce jour", nc_majeure_only: false, source: "manuel" },
+  // Critère 1 — Information du public
+  { code: "ind_1", libelle: "Ind. 1 — Information du public accessible, détaillée et sans mention trompeuse", nc_majeure_only: false, source: "formation_champ", champ: "communication" },
+  { code: "ind_2", libelle: "Ind. 2 — Indicateurs de résultats publiés, avec leur mode de calcul", nc_majeure_only: false, source: "manuel" },
+  { code: "ind_3", libelle: "Ind. 3 — Taux d'obtention des certifications (formations certifiantes)", nc_majeure_only: false, source: "manuel" },
+  // Critère 2 — Objectifs et adaptation lors de la conception
+  { code: "ind_4", libelle: "Ind. 4 — Analyse du besoin du bénéficiaire", nc_majeure_only: false, source: "stagiaire_champ", champ: "doc_questionnaire_avant" },
+  { code: "ind_5", libelle: "Ind. 5 — Objectifs opérationnels et évaluables", nc_majeure_only: true, source: "formation_champ", champ: "objectifs" },
+  { code: "ind_6", libelle: "Ind. 6 — Contenus et modalités adaptés aux objectifs et aux publics", nc_majeure_only: true, source: "formation_champ", champ: "programme" },
+  { code: "ind_7", libelle: "Ind. 7 — Adéquation des contenus à la certification visée (formations certifiantes)", nc_majeure_only: false, source: "manuel" },
+  { code: "ind_8", libelle: "Ind. 8 — Positionnement et évaluation des acquis à l'entrée", nc_majeure_only: false, source: "stagiaire_champ", champ: "doc_questionnaire_avant" },
+  // Critère 3 — Adaptation aux publics lors de la mise en œuvre
+  { code: "ind_9", libelle: "Ind. 9 — Information des bénéficiaires sur le déroulement de la formation", nc_majeure_only: false, source: "doc_session", champ: "livret" },
+  { code: "ind_10", libelle: "Ind. 10 — Adaptation de la prestation, de l'accompagnement et du suivi", nc_majeure_only: true, source: "formation_champ", champ: "modalites" },
+  { code: "ind_11", libelle: "Ind. 11 — Évaluation de l'atteinte des objectifs par les bénéficiaires", nc_majeure_only: true, source: "objectifs_evalues" },
+  { code: "ind_12", libelle: "Ind. 12 — Engagement des bénéficiaires, prévention des abandons et des violences, du harcèlement et des discriminations", nc_majeure_only: true, source: "manuel" },
+  { code: "ind_13", libelle: "Ind. 13 — Coordination avec l'employeur et progression (alternance)", nc_majeure_only: false, source: "manuel" },
+  { code: "ind_14", libelle: "Ind. 14 — Accompagnement socio-professionnel et traitement des situations de crise (CFA)", nc_majeure_only: false, source: "manuel" },
+  { code: "ind_15", libelle: "Ind. 15 — Information des apprentis sur leurs droits, devoirs et dispositifs de signalement (CFA)", nc_majeure_only: false, source: "manuel" },
+  { code: "ind_16", libelle: "Ind. 16 — Présentation des candidats à la certification (formations certifiantes)", nc_majeure_only: false, source: "manuel" },
+  // Critère 4 — Moyens pédagogiques, techniques et d'encadrement
+  { code: "ind_17", libelle: "Ind. 17 — Moyens humains, techniques et locaux adaptés", nc_majeure_only: true, source: "manuel" },
+  { code: "ind_18", libelle: "Ind. 18 — Coordination des intervenants internes et externes", nc_majeure_only: false, source: "manuel" },
+  { code: "ind_19", libelle: "Ind. 19 — Ressources pédagogiques, suivi effectif du distanciel, référent pédagogique au-delà de 8 intervenants", nc_majeure_only: true, source: "manuel" },
+  { code: "ind_20", libelle: "Ind. 20 — Personnels dédiés (handicap, mobilité) et supervision si moins de 50 % d'heures par des permanents", nc_majeure_only: false, source: "manuel" },
+  // Critère 5 — Qualification et développement des compétences des personnels
+  { code: "ind_21", libelle: "Ind. 21 — Compétences des intervenants définies et vérifiées", nc_majeure_only: true, source: "manuel" },
+  { code: "ind_22", libelle: "Ind. 22 — Développement des compétences des personnels", nc_majeure_only: false, source: "manuel" },
+  // Critère 6 — Inscription dans l'environnement professionnel
+  { code: "ind_23", libelle: "Ind. 23 — Veille légale et réglementaire, et son exploitation", nc_majeure_only: true, source: "veille" },
+  { code: "ind_24", libelle: "Ind. 24 — Veille sur les compétences, les métiers et les emplois", nc_majeure_only: false, source: "manuel" },
+  { code: "ind_25", libelle: "Ind. 25 — Veille sur les innovations pédagogiques et technologiques", nc_majeure_only: false, source: "manuel" },
+  { code: "ind_26", libelle: "Ind. 26 — Réseau de partenaires et expertises pour l'accueil des personnes en situation de handicap", nc_majeure_only: true, source: "manuel" },
+  { code: "ind_27", libelle: "Ind. 27 — Sous-traitance ou portage : respect du référentiel, prévu par contrat écrit", nc_majeure_only: true, source: "manuel" },
+  { code: "ind_28", libelle: "Ind. 28 — Partenariats pour les périodes en entreprise (alternance, stages, AFEST)", nc_majeure_only: false, source: "manuel" },
+  { code: "ind_29", libelle: "Ind. 29 — Insertion professionnelle et poursuite d'études (CFA)", nc_majeure_only: false, source: "manuel" },
+  // Critère 7 — Appréciations et réclamations
+  { code: "ind_30", libelle: "Ind. 30 — Recueil des appréciations des bénéficiaires, financeurs, équipes et entreprises", nc_majeure_only: true, source: "stagiaire_reponses", champ: "reponses_evaluation_chaud" },
+  { code: "ind_31", libelle: "Ind. 31 — Traitement des difficultés, réclamations et aléas", nc_majeure_only: true, source: "manuel" },
+  { code: "ind_32", libelle: "Ind. 32 — Démarche d'amélioration continue et analyse des risques", nc_majeure_only: true, source: "manuel" },
+  { code: "ind_33", libelle: "Ind. 33 — Évaluation des contenus et des enseignements par les apprenants (CFA)", nc_majeure_only: false, source: "manuel" },
+
+  // Contrôles documentaires QualioFlex (preuves produites par l'app)
+  { code: "ctrl_emargement", libelle: "Contrôle QualioFlex — Feuilles d'émargement signées (preuve des ind. 11 et 12)", nc_majeure_only: true, source: "stagiaire_champ", champ: "doc_emargement" },
+  { code: "ctrl_attestation", libelle: "Contrôle QualioFlex — Attestations de fin de formation remises (preuve de l'ind. 11)", nc_majeure_only: false, source: "stagiaire_champ", champ: "doc_attestation" },
+  { code: "ctrl_eval_froid", libelle: "Contrôle QualioFlex — Évaluations à froid envoyées (preuve des ind. 30 et 32)", nc_majeure_only: false, source: "stagiaire_champ", champ: "doc_evaluation_froid" },
+  { code: "ctrl_dossiers_admin", libelle: "Contrôle QualioFlex — Convention et devis présents pour chaque session", nc_majeure_only: true, source: "doc_formation_session" },
+  { code: "ctrl_clients", libelle: "Contrôle QualioFlex — Contacts des entreprises clientes renseignés (recueil de leurs appréciations, ind. 30)", nc_majeure_only: false, source: "clients_check" },
+  { code: "ctrl_nda", libelle: "Contrôle QualioFlex — Numéro de déclaration d'activité renseigné (information du public, ind. 1)", nc_majeure_only: false, source: "organisme_nda" },
+  { code: "ctrl_preaudit", libelle: "Contrôle QualioFlex — Pré-audit déjà réalisé (suivi de l'amélioration continue, ind. 32)", nc_majeure_only: false, source: "historique_preaudit" },
 ];
 
 // statut possibles : "conforme" | "nc_majeure" | "nc_mineure" | "a_verifier" | "non_applicable"
@@ -153,6 +183,7 @@ interface Stagiaire {
   doc_evaluation_froid: string | null;
   doc_emargement: string | null;
   doc_attestation: string | null;
+  doc_evaluation_acquis: string | null;
   reponses_evaluation_chaud: { notes?: Record<string, number> } | null;
 }
 
@@ -200,7 +231,7 @@ serve(async (req: Request) => {
     if (sessionIds.length > 0) {
       const { data: stagData } = await supabase
         .from("stagiaires")
-        .select("id, session_id, doc_questionnaire_avant, doc_evaluation_chaud, doc_evaluation_froid, doc_emargement, doc_attestation, reponses_evaluation_chaud")
+        .select("id, session_id, doc_questionnaire_avant, doc_evaluation_chaud, doc_evaluation_froid, doc_emargement, doc_attestation, doc_evaluation_acquis, reponses_evaluation_chaud")
         .in("session_id", sessionIds);
       stagiaires = (stagData ?? []) as Stagiaire[];
     }
@@ -286,6 +317,14 @@ serve(async (req: Request) => {
           const complets = stagsSession.filter(s => s[champ] === "signe" || s[champ] === "envoye").length;
           if (complets === stagsSession.length) return "conforme";
           return nonConformeStatut(ind.nc_majeure_only);
+        }
+
+        case "objectifs_evalues": {
+          if (stagsSession.length === 0) return null;
+          const evalues = stagsSession.filter(s =>
+            s.doc_evaluation_acquis === "signe" || s.doc_attestation === "signe" || s.doc_attestation === "envoye"
+          ).length;
+          return evalues === stagsSession.length ? "conforme" : nonConformeStatut(ind.nc_majeure_only);
         }
 
         case "stagiaire_reponses": {
@@ -444,6 +483,16 @@ serve(async (req: Request) => {
         await supabase.from("checklist_items").insert(payload);
       }
     }
+
+    // 11. Retirer les lignes de checklist_items laissées par l'ancienne
+    //     numérotation (avant le 02/01/2027) : sinon le Dashboard compterait
+    //     des indicateurs qui n'existent plus.
+    const codesActuels = INDICATEURS.map(i => i.code);
+    await supabase
+      .from("checklist_items")
+      .delete()
+      .eq("organisme_id", organisme_id)
+      .not("indicateur_code", "in", `(${codesActuels.join(",")})`);
 
     return new Response(
       JSON.stringify({

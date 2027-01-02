@@ -29,7 +29,7 @@ export interface EvalTypeDef {
   desc: string;
 }
 
-// "acquis" (ajouté 05/10/2026, référentiel V10 — indicateur 33, nouveau) : seul type
+// "acquis" (ajouté 05/10/2026 ; rattaché le 02/01/2027 à l'indicateur 11 du référentiel V10 — évaluation de l'atteinte des objectifs. Ce n'est PAS l'indicateur 33, qui concerne l'évaluation des enseignements par les apprentis en CFA) : seul type
 // qui n'est PAS une notation de satisfaction 0-4. C'est un QCM à bonnes/mauvaises
 // réponses qui mesure réellement ce que le stagiaire a retenu de la formation,
 // distinct par nature des 3 autres (chaud/formateur/froid = ressenti). Stocké et
@@ -41,7 +41,7 @@ export const EVAL_TYPES: EvalTypeDef[] = [
   { key: "chaud", icon: "🔥", label: "Évaluation à chaud", desc: "Envoyée au stagiaire juste après la fin de la formation." },
   { key: "formateur", icon: "🧑‍🏫", label: "Évaluation du formateur", desc: "Porte spécifiquement sur l'animateur de la formation." },
   { key: "froid", icon: "📈", label: "Évaluation à froid (J+90)", desc: "Envoyée environ 90 jours après la formation, mesure l'impact sur le poste." },
-  { key: "acquis", icon: "🎯", label: "Évaluation des acquis", desc: "QCM de connaissances noté automatiquement — mesure réelle de l'acquisition pédagogique (indicateur 33), distincte de la satisfaction." },
+  { key: "acquis", icon: "🎯", label: "Évaluation des acquis", desc: "QCM de connaissances noté automatiquement — mesure réelle de l'acquisition pédagogique (indicateur 11 : atteinte des objectifs), distincte de la satisfaction." },
 ];
 
 // Forme d'une question QCM pour le type "acquis". Stockée dans la même colonne

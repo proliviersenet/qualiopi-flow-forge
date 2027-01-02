@@ -11,7 +11,7 @@ const SITE_URL = (Deno.env.get("SITE_URL") || "https://qualioflex.fr").replace(/
 // Nouvelle fonction du 04/11/2026 (demande Olivier — "tout ce qui peut être
 // automatisé doit l'être"). Voir relance-eval-chaud-auto pour le contexte
 // complet : cette fonction fait la même chose pour l'évaluation des acquis
-// (indicateur 33 du référentiel V10, QCM noté automatiquement côté serveur
+// (indicateur 11 du référentiel V10, QCM noté automatiquement côté serveur
 // par evaluation-public — voir son commentaire sur QcmQuestion). On envoie
 // le lien automatiquement à la fin de la session, sur le même principe que
 // relance-eval-froid-auto / relance-eval-formateur-auto / relance-eval-chaud-auto :

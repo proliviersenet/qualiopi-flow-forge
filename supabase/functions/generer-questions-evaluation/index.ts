@@ -24,7 +24,7 @@ const stripHtml = (html: string) => {
 // la ligne (formation_id, type) ciblée dans evaluation_questions. Pour chaud/formateur/
 // froid : notation 0 (pas du tout) à 4 (tout à fait), questions = string[], même principe
 // que le questionnaire de positionnement.
-// "acquis" (référentiel V10, indicateur 33, ajouté 05/10/2026) est structurellement
+// "acquis" (référentiel V10, indicateur 11, ajouté 05/10/2026) est structurellement
 // différent : ce n'est pas une notation de ressenti mais un QCM à bonnes/mauvaises
 // réponses qui mesure ce que le stagiaire a réellement retenu. Claude doit donc renvoyer
 // une forme JSON différente (questions = {texte, options[4], reponse_correcte}[]) — voir
@@ -58,7 +58,7 @@ Couvre les thèmes suivants (une question par thème, formulée comme une affirm
 - Autonomie acquise sur les sujets traités
 - Recommandation de la formation à un collègue
 Génère entre 5 et 8 questions au total, adaptées au contenu réel de CETTE formation (pas génériques).`,
-  acquis: `Génère un QCM d'ÉVALUATION DES ACQUIS (indicateur 33 du référentiel Qualiopi V10), rempli par le stagiaire juste après la formation. Contrairement aux autres questionnaires, il ne s'agit PAS de ressenti/satisfaction : ce sont de VRAIES questions de connaissances qui vérifient ce que le stagiaire a retenu du contenu réellement enseigné.
+  acquis: `Génère un QCM d'ÉVALUATION DES ACQUIS (indicateur 11 du référentiel Qualiopi V10 : évaluation de l'atteinte des objectifs), rempli par le stagiaire juste après la formation. Contrairement aux autres questionnaires, il ne s'agit PAS de ressenti/satisfaction : ce sont de VRAIES questions de connaissances qui vérifient ce que le stagiaire a retenu du contenu réellement enseigné.
 Règles strictes :
 - Base-toi UNIQUEMENT sur les objectifs pédagogiques et le contenu réel de CETTE formation (trame pédagogique si fournie, sinon objectifs/programme) — ne pose jamais une question sur une notion qui n'apparaît pas explicitement dans ces sources.
 - Chaque question a EXACTEMENT 4 options de réponse, une seule correcte.

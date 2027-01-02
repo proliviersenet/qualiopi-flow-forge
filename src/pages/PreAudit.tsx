@@ -17,15 +17,14 @@ import { useAuth } from "@/contexts/AuthContext";
 // l'organisme (formations, sessions, stagiaires, documents). Contrairement à un
 // vrai audit Certifopac, ce n'est pas une preuve de conformité opposable : les
 // indicateurs sans source de donnée fiable dans QualioFlex (qualification des
-// formateurs, réclamations, financement, évaluation des contenus par les
-// apprentis — indicateur 33 du référentiel V10...) sont honnêtement marqués
+// formateurs, réclamations, prévention des violences...) sont honnêtement marqués
 // "à vérifier manuellement" plutôt que masqués ou faussement validés.
 // Déclenche l'edge function lancer-preaudit, qui écrit aussi dans
 // checklist_items (lu par l'onglet "Conformité Qualiopi" du Dashboard).
 //
-// Mise à jour 01/11/2026 (voir docs/VEILLE_QUALIOPI.md) : ne plus annoncer de
-// nombre figé d'"indicateurs" ici — la liste interne ne reproduit pas
-// exactement, ni exhaustivement, les indicateurs officiels du référentiel.
+// Refonte du 02/01/2027 (voir docs/VEILLE_QUALIOPI.md) : le pré-audit couvre
+// désormais les 33 indicateurs officiels du référentiel V10, numérotés comme
+// dans le guide de lecture, plus des contrôles documentaires QualioFlex.
 
 type Statut = "conforme" | "nc_majeure" | "nc_mineure" | "a_verifier" | "non_applicable";
 
@@ -137,7 +136,15 @@ const PreAudit = () => {
   const groupes: Record<Statut, ResultatIndicateur[]> = {
     nc_majeure: [], nc_mineure: [], a_verifier: [], conforme: [], non_applicable: [],
   };
-  resultats.forEach(r => { (groupes[r.statut] ||= []).push(r); });
+  // Ordre d'affichage : indicateurs officiels par numéro (ind_1 → ind_33),
+  // puis contrôles documentaires QualioFlex (ctrl_...).
+  const rang = (code: string) => {
+    const m = /^ind_(\d+)$/.exec(code);
+    return m ? Number(m[1]) : 1000;
+  };
+  [...resultats]
+    .sort((a, b) => rang(a.indicateur) - rang(b.indicateur))
+    .forEach(r => { (groupes[r.statut] ||= []).push(r); });
 
   if (loading) {
     return (
@@ -158,8 +165,10 @@ const PreAudit = () => {
         hintKey="preaudit_intro"
         title="Anticipe ton audit Qualiopi"
         items={[
-          "Ce pré-audit vérifie automatiquement, sur les dossiers terminés de la période choisie, ce qui est réellement conforme au référentiel national qualité.",
-          "Les indicateurs que l'application ne peut pas vérifier automatiquement (qualification des formateurs, réclamations, financement...) sont marqués « à vérifier manuellement » plutôt que faussement validés.",
+          "Ce pré-audit passe en revue les 33 indicateurs du référentiel national qualité en vigueur depuis le 1er novembre 2026 (version 10), numérotés comme dans le guide de lecture officiel.",
+          "Ce que QualioFlex peut vérifier sur vos dossiers terminés l'est automatiquement. Le reste (compétences des formateurs, réclamations, prévention des violences et du harcèlement...) est marqué « à vérifier manuellement » plutôt que faussement validé.",
+          "Les indicateurs réservés à certains publics (formations certifiantes, alternance, CFA) le précisent : ignorez-les s'ils ne vous concernent pas.",
+          "Les « contrôles QualioFlex » vérifient les pièces produites par l'app (émargements, attestations, conventions...) et indiquent l'indicateur qu'elles prouvent.",
           "Relance-le régulièrement : l'historique te permet de suivre ta progression avant le jour J.",
         ]}
       />
@@ -168,7 +177,7 @@ const PreAudit = () => {
         <div className="container mx-auto px-4 max-w-4xl">
           <h1 className="text-2xl font-bold mb-1" style={{ color: "#25245e" }}>🧪 Pré-audit Qualiopi</h1>
           <p className="text-sm text-gray-500 mb-1">
-            Auto-diagnostic de conformité aux indicateurs du référentiel national qualité, calculé sur vos données réelles.
+            Auto-diagnostic sur les 33 indicateurs du référentiel national qualité (version 10, en vigueur depuis le 1er novembre 2026), calculé sur vos données réelles. Un pré-audit aide à se préparer : il ne remplace pas l'audit de votre certificateur.
           </p>
           {referentiel && (
             <p className="text-xs text-gray-400 mb-6">
